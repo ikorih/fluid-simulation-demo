@@ -37,7 +37,13 @@ export class FluidApp {
   }
 
   resize() {
+    const prevWidth = this.common.width;
+    const prevHeight = this.common.height;
     this.common.resize();
+    const dw = Math.abs(this.common.width - prevWidth);
+    const dh = Math.abs(this.common.height - prevHeight);
+    // Skip FBO recreation when only the iOS address bar changes height
+    if (dw === 0 && dh <= 150) return;
     this.output.resize();
   }
 
